@@ -3,417 +3,395 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Personal GitHub Page</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <title>Pavodi N. Maniamfu, Ph.D. | Machine Learning Researcher</title>
+    <meta name="description" content="Research by Pavodi Maniamfu on physics-informed neural networks, few-shot CLIP adaptation and computer vision for robotic perception.">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
+    <script>
+        // Apply the saved theme before first paint to avoid a flash.
+        try {
+            var t = localStorage.getItem('theme');
+            if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+    </script>
 </head>
-<body>
-    <div class="theme-toggle" id="theme-toggle">
-        <i class="fas fa-moon"></i>
-    </div>
+<body id="top">
+    <a class="skip-link" href="#main">Skip to main content</a>
 
-    <div class="container">
-        <header>
-            <div class="header-banner">
-                <h1>Hi There, I'm Pavodi N. Maniamfu</h1>
+    <!-- Pixel icon sprite (original artwork) -->
+    <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="i-monitor" viewBox="0 0 16 16" shape-rendering="crispEdges">
+            <rect x="1" y="1" width="14" height="11" fill="#C7C7BF"/><rect x="1" y="1" width="14" height="1" fill="#fff"/><rect x="1" y="1" width="1" height="11" fill="#fff"/><rect x="14" y="1" width="1" height="11" fill="#464A4B"/><rect x="1" y="11" width="14" height="1" fill="#464A4B"/><rect x="3" y="3" width="10" height="7" fill="#101817"/><rect x="4" y="4" width="1" height="1" fill="#92E994"/><rect x="5" y="5" width="1" height="1" fill="#92E994"/><rect x="4" y="6" width="1" height="1" fill="#92E994"/><rect x="7" y="7" width="3" height="1" fill="#92E994"/><rect x="6" y="12" width="4" height="1" fill="#464A4B"/><rect x="4" y="13" width="8" height="2" fill="#C7C7BF"/><rect x="4" y="14" width="8" height="1" fill="#464A4B"/>
+        </symbol>
+        <symbol id="i-folder" viewBox="0 0 16 16" shape-rendering="crispEdges">
+            <rect x="1" y="3" width="6" height="2" fill="#D9B44A"/><rect x="1" y="4" width="14" height="10" fill="#E8C766"/><rect x="1" y="4" width="14" height="1" fill="#FFF3C4"/><rect x="1" y="13" width="14" height="1" fill="#8A6A1E"/><rect x="14" y="4" width="1" height="10" fill="#8A6A1E"/>
+        </symbol>
+        <symbol id="i-paper" viewBox="0 0 16 16" shape-rendering="crispEdges">
+            <rect x="3" y="1" width="9" height="14" fill="#FAF9EF"/><rect x="12" y="4" width="1" height="11" fill="#FAF9EF"/><rect x="11" y="1" width="1" height="3" fill="#C7C7BF"/><rect x="12" y="3" width="1" height="1" fill="#C7C7BF"/><rect x="2" y="1" width="1" height="15" fill="#464A4B"/><rect x="2" y="15" width="12" height="1" fill="#464A4B"/><rect x="13" y="4" width="1" height="12" fill="#464A4B"/><rect x="5" y="5" width="6" height="1" fill="#143565"/><rect x="5" y="7" width="6" height="1" fill="#464A4B"/><rect x="5" y="9" width="6" height="1" fill="#464A4B"/><rect x="5" y="11" width="4" height="1" fill="#464A4B"/>
+        </symbol>
+        <symbol id="i-terminal" viewBox="0 0 16 16" shape-rendering="crispEdges">
+            <rect x="1" y="2" width="14" height="12" fill="#464A4B"/><rect x="1" y="2" width="14" height="2" fill="#143565"/><rect x="2" y="5" width="12" height="8" fill="#101817"/><rect x="3" y="6" width="1" height="1" fill="#92E994"/><rect x="4" y="7" width="1" height="1" fill="#92E994"/><rect x="3" y="8" width="1" height="1" fill="#92E994"/><rect x="6" y="10" width="4" height="1" fill="#92E994"/>
+        </symbol>
+        <symbol id="i-floppy" viewBox="0 0 16 16" shape-rendering="crispEdges">
+            <rect x="1" y="1" width="14" height="14" fill="#2B3A55"/><rect x="4" y="1" width="8" height="5" fill="#C7C7BF"/><rect x="9" y="2" width="2" height="3" fill="#2B3A55"/><rect x="3" y="8" width="10" height="7" fill="#FAF9EF"/><rect x="4" y="10" width="8" height="1" fill="#464A4B"/><rect x="4" y="12" width="6" height="1" fill="#464A4B"/>
+        </symbol>
+    </svg>
+
+    <header class="panel" role="banner">
+        <div class="panel-inner">
+            <a class="panel-brand" href="#top">
+                <svg class="icon icon-lg" aria-hidden="true"><use href="#i-monitor"/></svg>
+                <span>Pavodi&rsquo;s workstation</span>
+            </a>
+            <nav class="panel-nav" aria-label="Primary">
+                <ul>
+                    <li><a href="#top">Home</a></li>
+                    <li><a href="#research">Research</a></li>
+                    <li><a href="#publications">Publications</a></li>
+                    <li><a href="#teaching">Teaching</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#cv" data-cv-request>CV</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button type="button" class="theme-switch" id="theme-switch" aria-pressed="false" hidden>
+                <span class="theme-switch-label">Dark / Light</span>
+                <span class="visually-hidden" id="theme-switch-state">(currently dark)</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="workspace">
+        <!-- Left column: profile utility window -->
+        <aside class="window window-utility profile" aria-labelledby="profile-title">
+            <div class="titlebar"><span id="profile-title" class="mono">~/profile</span></div>
+            <div class="window-body">
+                <div class="portrait-frame">
+                    <img src="assets/mani_github.jpeg" alt="Portrait of Pavodi N. Maniamfu" class="portrait" width="200" height="200">
+                </div>
+                <p class="profile-name">Pavodi N. Maniamfu, Ph.D.</p>
+                <p class="profile-meta mono">Japan</p>
+                <ul class="profile-links">
+                    <li><a href="#cv" data-cv-request><svg class="icon" aria-hidden="true"><use href="#i-floppy"/></svg>CV (PDF)</a></li>
+                    <!-- Add a public email here once approved, e.g.
+                    <li><a href="mailto:ADDRESS">ADDRESS</a></li> -->
+                    <li><a href="https://scholar.google.com/citations?user=yaWNIeUAAAAJ&amp;hl=en">Google Scholar</a></li>
+                    <li><a href="https://github.com/pavodi-NM">GitHub</a></li>
+                    <li><a href="https://www.linkedin.com/in/pavodi-ndoyi-maniamfu">LinkedIn</a></li>
+                    <li><a href="https://www.alphaxiv.org/@pavodi-maniamfu">alphaXiv</a></li>
+                </ul>
             </div>
-            
-            <div class="profile-container">
-                <img src="assets/mani_github.jpeg" alt="Profile Image" class="profile-image">
-                <div class="bio">
-                    <p>I am a Ph.D. student at the University of Tsukuba, Japan and a part-time Computer Vision Engineer at FingerVision in Tokyo. With expertise in Python, machine learning frameworks, and computer vision tools, I enjoy developing innovative solutions to complex problems. I'm a multicultural individual fluent in various languages.</p>
+        </aside>
+
+        <main id="main" class="reading" tabindex="-1">
+            <!-- Main xterm window -->
+            <section class="window xterm" aria-labelledby="name-heading">
+                <div class="titlebar titlebar-active">
+                    <svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg>
+                    <span class="mono">pavodi@tsukuba: ~</span>
                 </div>
-            </div>
-        </header>
-        
-        <main>
-            <section class="section">
-                <h2 class="section-title">Research Interests <i class="fas fa-flask"></i></h2>
-                <p>My research focuses on advancing the field of physics-informed neural networks with applications to solving nonlinear partial differential equations and physical system simulations. I'm particularly interested in recurrent neural network architectures for physics-based modeling, as well as computer vision applications.</p>
-                
-                <div class="tag-cloud">
-                    <div class="tag">Recurrent Neural Networks</div>
-                    <div class="tag">Physics-informed Modeling</div>
-                    <div class="tag">Computer Vision (Object Detection, Segmentation, etc.)</div>
+                <div class="xterm-body">
+                    <p class="prompt mono" aria-hidden="true"><span class="prompt-user">pavodi@tsukuba:~$</span> whoami</p>
+                    <h1 id="name-heading">Pavodi N. Maniamfu, Ph.D.</h1>
+                    <p class="headline">Machine Learning Researcher &middot; Computer Vision Engineer</p>
+                    <p class="intro">I study how physical knowledge and pretrained models can help us learn from limited data. My work spans modeling dynamical systems, adapting vision-language models and building computer vision tools for robotics.</p>
+                    <ul class="actions">
+                        <li><a class="btn btn-primary" href="#cv" data-cv-request><svg class="icon" aria-hidden="true"><use href="#i-floppy"/></svg>Request CV (PDF)</a></li>
+                        <li><a class="btn" href="#le-gda"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>Read my WACV 2027 paper summary</a></li>
+                        <li><a class="btn" href="#contact">Contact</a></li>
+                    </ul>
                 </div>
-            </section>
-            
-            <section class="section">
-                <h2 class="section-title">Skills & Technologies <i class="fas fa-code"></i></h2>
-                <div class="skills-grid">
-                    <div class="skill-item">
-                        <div class="skill-icon"><i class="fab fa-python"></i></div>
-                        <span>Python</span>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-icon"><i class="fab fa-js"></i></div>
-                        <span>JavaScript</span>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-icon"><i class="fab fa-react"></i></div>
-                        <span>React</span>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-icon"><i class="fab fa-node-js"></i></div>
-                        <span>Node.js</span>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-icon"><i class="fas fa-database"></i></div>
-                        <span>SQL/NoSQL</span>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-icon"><i class="fab fa-aws"></i></div>
-                        <span>AWS</span>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-icon"><i class="fab fa-docker"></i></div>
-                        <span>Docker</span>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-icon"><i class="fas fa-brain"></i></div>
-                        <span>PyTorch</span>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-icon"><i class="fas fa-django"></i></div>
-                        <span>Django</span>
-                    </div>
-                </div>
-            </section>
-            
-            <section class="section">
-                <h2 class="section-title">Contacts <i class="fas fa-address-card"></i></h2>
-                <div class="contact-links">
-                    <a href="#" class="contact-btn cv-btn" id="open-cv-modal"><i class="fas fa-file-alt"></i> CV</a>
-                    <a href="https://www.linkedin.com/in/pavodi-ndoyi-maniamfu" class="contact-btn linkedin-btn"><i class="fab fa-linkedin"></i> LinkedIn</a>
-                    <a href="https://scholar.google.com/citations?user=yaWNIeUAAAAJ&hl=en" class="contact-btn scholar-btn"><i class="fas fa-graduation-cap"></i> Google Scholar</a>
-                    <a href="https://github.com/pavodi-NM" class="contact-btn github-btn"><i class="fab fa-github"></i> GitHub</a>
-                </div>
-            </section>
-            
-            <!-- CV Section with Preview -->
-            <section class="section cv-section">
-                <h2 class="section-title">Curriculum Vitae <i class="fas fa-briefcase"></i></h2>
-                
-                <div class="cv-preview-container">
-                    <div class="cv-preview-card">
-                        <div class="cv-preview-header">
-                            <h3>Education</h3>
-                            <i class="fas fa-graduation-cap"></i>
-                        </div>
-                        <ul class="cv-preview-list">
-                            <li>Ph.D. in Systems and Information Engineering, University of Tsukuba, Japan, 2022-Present</li>
-                            <li>M.Sc. in Technology Convergence, Handong Global University (HGU), South Korea, 2019-2020</li>
-                            <li>B.Sc. in Information System Design, Kinshasa University, DR Congo, 2013-2018</li>
-                        </ul>
-                        <div class="cv-preview-footer">
-                            <span class="cv-preview-badge">Academic Background</span>
-                        </div>
-                    </div>
-                    
-                    <div class="cv-preview-card">
-                        <div class="cv-preview-header">
-                            <h3>Experience</h3>
-                            <i class="fas fa-briefcase"></i>
-                        </div>
-                        <ul class="cv-preview-list">
-                            <li>Computer Vision – ML Engineer, FingerVision, Tokyo, Japan, Oct 2024-Present</li>
-                            <li>Data Scientist – ML Engineer (Intern), Xen.AI Company, USA, Jul-Sep 2024</li>
-                            <li>Teaching Assistant, Kinshasa University, DR Congo, Sep 2018-Present</li>
-                        </ul>
-                        <div class="cv-preview-footer">
-                            <span class="cv-preview-badge">Professional Experience</span>
-                        </div>
-                    </div>
-                    
-                    <div class="cv-preview-card">
-                        <div class="cv-preview-header">
-                            <h3>Publications</h3>
-                            <i class="fas fa-book"></i>
-                        </div>
-                        <ul class="cv-preview-list">
-                            <li>"Efficient band reduction for hyperspectral imaging with dependency-based segmented principal component analysis" - International Journal of Remote Sensing, 2024</li>
-                            <li>"Physics-Informed Antisymmetric Recurrent Neural Networks for Solving Nonlinear Partial Differential Equations" - ICONIP, 2024</li>
-                            <li>"LSTM-based Forecasting using Policy Stringency and Time-varying parameters of the SIR model for COVID-19" - IEEE CSPA, 2023</li>
-                        </ul>
-                        <div class="cv-preview-footer">
-                            <span class="cv-preview-badge">Research Output</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="cv-actions">
-                    <button id="view-full-cv" class="cv-action-btn"><i class="fas fa-eye"></i> View Full CV</button>
-                    <a href="assets/RESUME - PAVODI MANIAMFU - 2024.pdf" download class="cv-action-btn"><i class="fas fa-download"></i> Download CV</a>
-                </div>
-            </section>
-            
-            <section class="section support-section">
-                <h2 class="section-title">Buy me a coffee <i class="fas fa-coffee"></i></h2>
-                <p>If you find my opensource projects helpful, consider supporting me with a coffee!</p>
-                <a href="https://www.buymeacoffee.com/pavodi.mani" class="coffee-btn"><i class="fas fa-mug-hot"></i> Buy me a coffee</a>
             </section>
 
-            <!---GitHub Stats
-            <section class="section">
-                <h2 class="section-title">GitHub Stats <i class="fas fa-chart-bar"></i></h2>
-                <div class="github-stats">
-                    <div class="stat-card">
-                        <div class="stat-icon">
-                            <i class="fas fa-star"></i>
-                        </div>
-                        <div class="stat-info">
-                            <h3>1.7k</h3>
-                            <p>Total Stars Earned</p>
-                        </div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon">
-                            <i class="fas fa-code-commit"></i>
-                        </div>
-                        <div class="stat-info">
-                            <h3>23</h3>
-                            <p>Total Commits (2023)</p>
-                        </div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon">
-                            <i class="fas fa-code-branch"></i>
-                        </div>
-                        <div class="stat-info">
-                            <h3>11</h3>
-                            <p>Total PRs</p>
-                        </div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-icon">
-                            <i class="fas fa-exclamation-circle"></i>
-                        </div>
-                        <div class="stat-info">
-                            <h3>8</h3>
-                            <p>Total Issues</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="github-chart">
-                    <img src="https://ghchart.rshah.org/pavodi-NM" alt="GitHub Contribution Graph" style="width: 100%;">
+            <!-- News -->
+            <section class="window paper" id="news" aria-labelledby="news-title">
+                <div class="titlebar"><span class="mono">~/news</span></div>
+                <div class="window-body">
+                    <h2 id="news-title">News</h2>
+                    <ul class="news">
+                        <li><time class="mono" datetime="2026-10">Oct 2026</time> <span>Our paper on training-free few-shot adaptation of CLIP was <a href="#le-gda">accepted at WACV 2027</a>.</span></li>
+                        <li><time class="mono" datetime="2026-08">Aug 2026</time> <span>I joined Temple University, Japan Campus as an Adjunct Assistant Professor.</span></li>
+                        <li><time class="mono" datetime="2026-03">Mar 2026</time> <span>I completed my Ph.D. in Computer Science at the University of Tsukuba.</span></li>
+                    </ul>
+                    <details class="older">
+                        <summary>Older news</summary>
+                        <ul class="news">
+                            <li><time class="mono" datetime="2025-05">May 2025</time> <span>Our work on physics-informed antisymmetric recurrent networks with an initializer network <a href="#initializer-network">appeared in IEICE Transactions</a>.</span></li>
+                            <li><time class="mono" datetime="2024-10">Oct 2024</time> <span>I joined FingerVision in Tokyo as a part-time Computer Vision Engineer.</span></li>
+                        </ul>
+                    </details>
                 </div>
             </section>
-            ----->
-            
-            <section class="section">
-                <h2 class="section-title">Projects <i class="fas fa-project-diagram"></i></h2>
-                <p>Check out some of my notable projects below:</p>
-                
-                <div class="skills-grid" style="margin-top: 1.5rem;">
-                    <div class="skill-item project-card">
-                        <h3>E-Commerce Website</h3>
-                        <p>E-Zando is an e-commerce website that allows users to buy and sell products online. It is built with Django and Python.</p>
-                        <div class="project-links">
-                            <a href="https://github.com/pavodi-NM/E-zando"><i class="fab fa-github"></i> Code</a>
-                            <a href="#"><i class="fas fa-external-link-alt"></i> Demo</a>
-                        </div>
-                    </div>
-                    <div class="skill-item project-card">
-                        <h3>SAM Annotation Tool</h3>
-                        <p>SAM Annotation Tool is a tool that allows users to annotate images with SAM (Segment Anything Model) for object detection and segmentation tasks.</p>
-                        <div class="project-links">
-                            <a href="https://test.pypi.org/project/sam-annotator/"><i class="fab fa-github"></i> Code</a>
-                            <a href="https://test.pypi.org/project/sam-annotator/"><i class="fas fa-external-link-alt"></i> Demo</a>
-                        </div>
-                    </div>
+
+            <!-- About -->
+            <section class="window doc" id="about" aria-labelledby="about-title">
+                <div class="titlebar"><span class="mono">~/about.txt</span></div>
+                <div class="window-body prose">
+                    <h2 id="about-title">About</h2>
+                    <p>I earned my Ph.D. in Computer Science from the University of Tsukuba, Japan, in March 2026. My doctoral research focused on physics-informed recurrent neural networks for modeling nonlinear dynamical systems and solving time-dependent partial differential equations.</p>
+                    <p>My recent work explores how to adapt pretrained vision-language models to new classification tasks with only a few labeled examples. In particular, I study how information from different layers of CLIP can improve predictions without fine-tuning the model.</p>
+                    <p>At FingerVision in Tokyo, I have worked on computer vision for industrial robotics. I have also taught Python programming and data structures and algorithms in Java as an Adjunct Assistant Professor at Temple University, Japan Campus.</p>
+                    <p class="availability">I welcome inquiries about postdoctoral opportunities and research collaborations in scientific machine learning, computer vision and efficient adaptation of foundation models.</p>
+                </div>
+            </section>
+
+            <!-- Research -->
+            <section class="window doc" id="research" aria-labelledby="research-title">
+                <div class="titlebar"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg><span class="mono">~/research</span></div>
+                <div class="window-body prose">
+                    <h2 id="research-title">Research</h2>
+                    <p class="lead">How can we use physical knowledge and pretrained representations to build reliable models with fewer labeled examples?</p>
+                    <h3>Scientific machine learning</h3>
+                    <p>I study recurrent architectures that incorporate physical equations to model how nonlinear systems evolve over time. My applications include time-dependent PDEs and epidemic forecasting.</p>
+                    <h3>Efficient adaptation of foundation models</h3>
+                    <p>I investigate how features from multiple layers of vision-language models can support few-shot classification while keeping the pretrained model frozen.</p>
+                    <h3>Computer vision and robotic perception</h3>
+                    <p>I work on object detection, segmentation and synthetic data generation for robotic perception, with an interest in how models trained in simulation perform on real images.</p>
+                </div>
+            </section>
+
+            <!-- Publications -->
+            <section class="window doc" id="publications" aria-labelledby="pubs-title">
+                <div class="titlebar"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg><span class="mono">~/publications</span></div>
+                <div class="window-body prose">
+                    <h2 id="pubs-title">Selected publications</h2>
+
+                    <article class="pub" id="le-gda" aria-labelledby="le-gda-title">
+                        <h3 id="le-gda-title">LE-GDA: Layer Ensemble Gaussian Discriminant Analysis for Training-Free Few-shot CLIP Adaptation</h3>
+                        <p class="pub-venue mono">WACV 2027 &middot; <span class="badge">Accepted</span></p>
+                        <!-- Author list (published order, with <strong>Pavodi Maniamfu</strong>) to be added from the camera-ready paper. -->
+                        <p>We combine Gaussian discriminant classifiers built from different layers of CLIP. Across 11 benchmark datasets in the 16-shot setting, LE-GDA improved mean accuracy from 78.01% to 79.54% compared with GDA-CLIP, a gain of 1.53 percentage points without fine-tuning CLIP.</p>
+                        <figure class="pub-figure">
+                            <figcaption class="mono">Mean accuracy, 11 datasets, 16-shot</figcaption>
+                            <div class="bars" role="img" aria-label="Mean accuracy over 11 benchmark datasets in the 16-shot setting: GDA-CLIP baseline 78.01 percent, LE-GDA 79.54 percent.">
+                                <div class="bar-row"><span class="bar-label">GDA-CLIP (baseline)</span><span class="bar"><span class="bar-fill bar-base" style="--v: 78.01"></span></span><span class="bar-value mono">78.01%</span></div>
+                                <div class="bar-row"><span class="bar-label">LE-GDA</span><span class="bar"><span class="bar-fill" style="--v: 79.54"></span></span><span class="bar-value mono">79.54%</span></div>
+                            </div>
+                            <p class="bar-note mono">Axis starts at 75%.</p>
+                        </figure>
+                    </article>
+
+                    <article class="pub" id="initializer-network" aria-labelledby="init-title">
+                        <h3 id="init-title">Physics-Informed Antisymmetric Recurrent Neural Networks with Initializer Network for Solving Nonlinear Time-dependent PDEs</h3>
+                        <p class="pub-venue mono">IEICE Transactions &middot; 2025</p>
+                        <p>We combine an initializer network with antisymmetric recurrent dynamics to model the evolution of physical systems governed by nonlinear time-dependent partial differential equations.</p>
+                    </article>
+
+                    <h3 class="sub">Earlier work</h3>
+                    <ul class="pub-list">
+                        <li id="iconip-2024"><span class="pub-title">Physics-Informed Antisymmetric Recurrent Neural Networks for Solving Nonlinear Partial Differential Equations</span><br><span class="pub-venue mono">ICONIP 2024</span> &mdash; recurrent modeling of physical systems</li>
+                        <li id="ijrs-2024"><span class="pub-title">Efficient band reduction for hyperspectral imaging with dependency-based segmented principal component analysis</span><br><span class="pub-venue mono">International Journal of Remote Sensing, 2024</span> &mdash; dimensionality reduction for spectral images</li>
+                        <li id="cspa-2023"><span class="pub-title">LSTM-based Forecasting using Policy Stringency and Time-varying parameters of the SIR model for COVID-19</span><br><span class="pub-venue mono">IEEE CSPA 2023</span> &mdash; forecasting with epidemiological parameters and sequential models</li>
+                    </ul>
+                    <p><a href="https://scholar.google.com/citations?user=yaWNIeUAAAAJ&amp;hl=en">All publications on Google Scholar</a></p>
+                </div>
+            </section>
+
+            <!-- Teaching -->
+            <section class="window doc" id="teaching" aria-labelledby="teaching-title">
+                <div class="titlebar"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg><span class="mono">~/teaching</span></div>
+                <div class="window-body prose">
+                    <h2 id="teaching-title">Teaching</h2>
+                    <p class="mono meta-line">Temple University, Japan Campus &middot; Adjunct Assistant Professor &middot; Fall 2026</p>
+                    <ul>
+                        <li><strong>CIS 1051 &mdash; Python programming.</strong> Problem solving, control flow, functions, collections and introductory programming exercises.</li>
+                        <li><strong>Data Structures and Algorithms in Java.</strong> Object-oriented design, interfaces, inheritance, exception handling and data structures.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Projects -->
+            <section class="window doc" id="projects" aria-labelledby="projects-title">
+                <div class="titlebar"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg><span class="mono">~/projects &mdash; file manager</span></div>
+                <div class="window-body">
+                    <h2 id="projects-title">Projects</h2>
+                    <ul class="filelist">
+                        <li>
+                            <details>
+                                <summary><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg><span class="file-name">LE-GDA</span><span class="file-desc">Training-free few-shot CLIP adaptation with layer-ensemble Gaussian discriminant analysis.</span></summary>
+                                <div class="file-detail">
+                                    <p>Combines Gaussian discriminant classifiers built from different CLIP layers, without fine-tuning CLIP. The implementation will be linked here when released.</p>
+                                    <p class="file-links"><a href="#le-gda">WACV 2027 summary</a></p>
+                                </div>
+                            </details>
+                        </li>
+                        <li>
+                            <details>
+                                <summary><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg><span class="file-name">Physics-informed antisymmetric RNNs</span><span class="file-desc">Recurrent networks constrained by physical equations for nonlinear time-dependent PDEs.</span></summary>
+                                <div class="file-detail">
+                                    <p>Combines antisymmetric recurrent dynamics and an initializer network to model physical systems governed by nonlinear time-dependent PDEs.</p>
+                                    <p class="file-links"><a href="#initializer-network">IEICE Transactions 2025</a> &middot; <a href="#iconip-2024">ICONIP 2024</a></p>
+                                </div>
+                            </details>
+                        </li>
+                        <li>
+                            <details>
+                                <summary><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg><span class="file-name">SAM Annotator</span><span class="file-desc">An image annotation tool built on the Segment Anything Model for detection and segmentation datasets.</span></summary>
+                                <div class="file-detail">
+                                    <p>Annotate images with the Segment Anything Model (SAM) to build datasets for object detection and segmentation tasks.</p>
+                                    <p class="file-links"><a href="sam_annotator/">Documentation</a> &middot; <a href="https://github.com/pavodi-NM/sam_annotator">Source</a></p>
+                                </div>
+                            </details>
+                        </li>
+                        <li>
+                            <details>
+                                <summary><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg><span class="file-name">Synthetic data for robotic perception</span><span class="file-desc">Rendering RGB images, depth maps and segmentation masks to train perception models.</span></summary>
+                                <div class="file-detail">
+                                    <p>Generates labeled scenes in simulation and studies how models trained on them perform on real images. Employer code and internal datasets remain private.</p>
+                                </div>
+                            </details>
+                        </li>
+                        <li>
+                            <details>
+                                <summary><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg><span class="file-name">Epidemiological forecasting</span><span class="file-desc">LSTM forecasting of COVID-19 cases from SIR parameters and policy stringency.</span></summary>
+                                <div class="file-detail">
+                                    <p>Time-varying parameters of the SIR model and government policy stringency are used as inputs to an LSTM forecasting model.</p>
+                                    <p class="file-links"><a href="#cspa-2023">IEEE CSPA 2023</a></p>
+                                </div>
+                            </details>
+                        </li>
+                        <li>
+                            <details>
+                                <summary><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg><span class="file-name">Hyperspectral image analysis</span><span class="file-desc">Band reduction that compresses spectral information with segmented PCA.</span></summary>
+                                <div class="file-detail">
+                                    <p>Dependency-based segmented principal component analysis reduces the number of spectral bands while preserving spectral information.</p>
+                                    <p class="file-links"><a href="#ijrs-2024">International Journal of Remote Sensing, 2024</a></p>
+                                </div>
+                            </details>
+                        </li>
+                    </ul>
+                    <details class="older">
+                        <summary>Additional software</summary>
+                        <ul class="filelist">
+                            <li class="file-static"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg><span class="file-name">E-Zando</span><span class="file-desc">A Django e-commerce site for buying and selling products online. <a href="https://github.com/pavodi-NM/E-zando">Source</a></span></li>
+                        </ul>
+                    </details>
+                </div>
+            </section>
+
+            <!-- Experience & education -->
+            <section class="window doc" id="cv" aria-labelledby="cv-title">
+                <div class="titlebar"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg><span class="mono">~/cv</span></div>
+                <div class="window-body prose">
+                    <h2 id="cv-title">Experience and education</h2>
+                    <h3>Experience</h3>
+                    <dl class="chrono">
+                        <dt class="mono">Fall 2026</dt><dd>Adjunct Assistant Professor, Temple University, Japan Campus</dd>
+                        <dt class="mono">From Oct 2024</dt><dd>Computer Vision Engineer (part-time), FingerVision Inc., Tokyo</dd>
+                        <dt class="mono">Jul&ndash;Sep 2024</dt><dd>Data Scientist / Machine Learning Engineer Intern, Xen.AI, USA</dd>
+                        <dt class="mono">From Sep 2018</dt><dd>Teaching Assistant, University of Kinshasa, DR Congo</dd>
+                    </dl>
+                    <h3>Education</h3>
+                    <dl class="chrono">
+                        <dt class="mono">2022&ndash;Mar 2026</dt><dd>Ph.D. in Computer Science, University of Tsukuba, Japan. Dissertation: <em>Physics-Informed System Modeling using Recurrent Neural Networks</em>.</dd>
+                        <dt class="mono">2019&ndash;Dec 2020</dt><dd>M.Sc. in Technology Convergence, Handong Global University, South Korea</dd>
+                        <dt class="mono">2013&ndash;2018</dt><dd>B.Sc. in Information System Design, University of Kinshasa, DR Congo</dd>
+                    </dl>
+                    <p class="cv-actions">
+                        <a class="btn btn-primary" href="#cv" data-cv-request><svg class="icon" aria-hidden="true"><use href="#i-floppy"/></svg>Request CV (PDF)</a>
+                    </p>
+                    <p class="cv-note">To prevent automated downloads, the CV is generated after a short form and a human check.</p>
+                    <noscript><p class="cv-note">Requesting the CV requires JavaScript. You can also reach me on <a href="https://www.linkedin.com/in/pavodi-ndoyi-maniamfu">LinkedIn</a>.</p></noscript>
+                </div>
+            </section>
+
+            <!-- Skills -->
+            <section class="window doc" id="skills" aria-labelledby="skills-title">
+                <div class="titlebar"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg><span class="mono">~/skills</span></div>
+                <div class="window-body prose">
+                    <h2 id="skills-title">Technical skills</h2>
+                    <dl class="skills">
+                        <dt>Machine learning and scientific computing</dt><dd>PyTorch, scikit-learn, NumPy, SciPy</dd>
+                        <dt>Computer vision</dt><dd>OpenCV, SAM, object detection, segmentation, RGB-D processing</dd>
+                        <dt>Simulation</dt><dd>Blender, PyBullet</dd>
+                        <dt>Programming</dt><dd>Python, Java, JavaScript</dd>
+                        <dt>Development and infrastructure</dt><dd>Git, Linux, Docker, AWS</dd>
+                        <dt>Additional web development</dt><dd>Django, React, Node.js, SQL and NoSQL databases</dd>
+                    </dl>
+                </div>
+            </section>
+
+            <!-- Contact -->
+            <section class="window doc" id="contact" aria-labelledby="contact-title">
+                <div class="titlebar"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg><span class="mono">~/contact</span></div>
+                <div class="window-body prose">
+                    <h2 id="contact-title">Contact</h2>
+                    <ul class="contact-list">
+                        <!-- Email: add a professional address approved for public use, as selectable text with a mailto link. -->
+                        <li><span class="mono">CV</span> <a href="#cv" data-cv-request>Request CV (PDF)</a></li>
+                        <li><span class="mono">Scholar</span> <a href="https://scholar.google.com/citations?user=yaWNIeUAAAAJ&amp;hl=en">Google Scholar profile</a></li>
+                        <li><span class="mono">GitHub</span> <a href="https://github.com/pavodi-NM">pavodi-NM</a></li>
+                        <li><span class="mono">LinkedIn</span> <a href="https://www.linkedin.com/in/pavodi-ndoyi-maniamfu">Pavodi Ndoyi Maniamfu</a></li>
+                        <li><span class="mono">alphaXiv</span> <a href="https://www.alphaxiv.org/@pavodi-maniamfu">@pavodi-maniamfu</a></li>
+                    </ul>
                 </div>
             </section>
         </main>
-        
-        <footer>
-            <p>&copy; <span id="current-year">2023</span> Pavodi N. Maniamfu. All rights reserved.</p>
-            <p>Made with <i class="fas fa-heart" style="color: #ff5252;"></i> and lots of coffee</p>
-        </footer>
     </div>
-    
-    <div class="scroll-top" id="scroll-top">
-        <i class="fas fa-arrow-up"></i>
-    </div>
-    
-    <!-- CV Modal -->
-    <div class="modal" id="cv-modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3>My Curriculum Vitae</h3>
-                <div class="modal-tabs">
-                    <button class="modal-tab active" id="timeline-tab">Timeline View</button>
-                    <button class="modal-tab" id="pdf-tab">PDF View</button>
+
+    <footer class="statusbar">
+        <div class="statusbar-inner mono">
+            <span><span class="status-dot" aria-hidden="true"></span><a href="#contact">Contact</a></span>
+            <span><a href="#top">Back to top</a></span>
+            <span>&copy; 2026 Pavodi N. Maniamfu</span>
+            <span>Last updated <time datetime="2026-12-14">14 Dec 2026</time></span>
+        </div>
+    </footer>
+
+    <!-- CV request dialog (enhanced by scripts.js) -->
+    <dialog class="window cv-dialog" id="cv-dialog" aria-labelledby="cv-dialog-title">
+        <div class="titlebar titlebar-active">
+            <svg class="icon" aria-hidden="true"><use href="#i-floppy"/></svg>
+            <span class="mono" id="cv-dialog-title">request_cv.sh</span>
+            <button type="button" class="dialog-close" data-cv-close aria-label="Close CV request">&times;</button>
+        </div>
+        <div class="window-body">
+            <form id="cv-form" novalidate>
+                <h2>Request my CV</h2>
+                <p class="form-intro">Please tell me who you are. After a quick human check, your CV PDF is generated in your browser.</p>
+                <div class="field"><label for="cv-name">Full name</label><input id="cv-name" name="name" type="text" autocomplete="name" required maxlength="120"></div>
+                <div class="field"><label for="cv-email">Email</label><input id="cv-email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
+                <div class="field"><label for="cv-org">Organization</label><input id="cv-org" name="organization" type="text" autocomplete="organization" required maxlength="160" placeholder="University or company"></div>
+                <div class="field"><label for="cv-reason">Reason</label>
+                    <select id="cv-reason" name="reason" required>
+                        <option value="">Choose one</option>
+                        <option>Postdoctoral or academic position</option>
+                        <option>Industry hiring</option>
+                        <option>Research collaboration</option>
+                        <option>Teaching or speaking invitation</option>
+                        <option>Other</option>
+                    </select>
                 </div>
-                <button class="modal-close" id="close-modal"><i class="fas fa-times"></i></button>
-            </div>
-            <div class="modal-body">
-                <!-- Interactive Timeline View -->
-                <div class="cv-timeline" id="timeline-view">
-                    <!-- Education Timeline -->
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content">
-                            <div class="timeline-date">2022 - Present</div>
-                            <h3 class="timeline-title">Ph.D. in Systems and Information Engineering</h3>
-                            <h4 class="timeline-subtitle">University of Tsukuba, Japan</h4>
-                            <p class="timeline-description">
-                                Currently a Ph.D. student researching Neural Networks with application to physical system simulations.
-                                Focus on physics-informed neural networks and their applications.
-                            </p>
-                            <div class="timeline-tags">
-                                <span class="timeline-tag">Physics-informed Neural Networks</span>
-                                <span class="timeline-tag">Computer Vision</span>
-                                <span class="timeline-tag">Deep Learning</span>
-                            </div>
-                        </div>
+                <div class="field"><label for="cv-details">Details <span class="optional">(optional)</span></label><textarea id="cv-details" name="details" rows="3" maxlength="1000"></textarea></div>
+                <div class="hp" aria-hidden="true"><label for="cv-website">Leave this empty</label><input id="cv-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+                <fieldset class="captcha">
+                    <legend>Human check</legend>
+                    <div class="captcha-row">
+                        <canvas id="cv-captcha" width="180" height="56" role="img" aria-label="Distorted characters to type"></canvas>
+                        <button type="button" class="btn" id="cv-captcha-new">New code</button>
                     </div>
-                    
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content">
-                            <div class="timeline-date">2019 - 2020</div>
-                            <h3 class="timeline-title">M.Sc. in Technology Convergence</h3>
-                            <h4 class="timeline-subtitle">Handong Global University (HGU), South Korea</h4>
-                            <p class="timeline-description">
-                                Completed a degree in Information and Communication Technologies.
-                            </p>
-                            <div class="timeline-tags">
-                                <span class="timeline-tag">Information Technology</span>
-                                <span class="timeline-tag">Communication Technology</span>
-                                <span class="timeline-tag">Technology Convergence</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content">
-                            <div class="timeline-date">2013 - 2018</div>
-                            <h3 class="timeline-title">B.Sc. in Information System Design</h3>
-                            <h4 class="timeline-subtitle">Kinshasa University, DR Congo</h4>
-                            <p class="timeline-description">
-                                Completed a bachelor's degree in Information System Design.
-                            </p>
-                            <div class="timeline-tags">
-                                <span class="timeline-tag">Information Systems</span>
-                                <span class="timeline-tag">System Design</span>
-                                <span class="timeline-tag">Programming</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Experience Timeline -->
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content">
-                            <div class="timeline-date">October 2024 - Present</div>
-                            <h3 class="timeline-title">Computer Vision – ML Engineer</h3>
-                            <h4 class="timeline-subtitle">FingerVision, Tokyo, Japan</h4>
-                            <p class="timeline-description">
-                                Developing and implementing data pipeline solutions, including internal data collection systems and custom annotation tools.
-                                Training and evaluating computer vision models for object detection, segmentation, and instance segmentation tasks.
-                                Conducting research on state-of-the-art computer vision papers and methodologies.
-                            </p>
-                            <div class="timeline-tags">
-                                <span class="timeline-tag">Computer Vision</span>
-                                <span class="timeline-tag">Machine Learning</span>
-                                <span class="timeline-tag">Data Pipeline</span>
-                                <span class="timeline-tag">Object Detection</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content">
-                            <div class="timeline-date">July - September 2024</div>
-                            <h3 class="timeline-title">Data Scientist – ML Engineer (Intern)</h3>
-                            <h4 class="timeline-subtitle">Xen.AI Company, USA</h4>
-                            <p class="timeline-description">
-                                Developed and reviewed GitHub codes to improve company solutions.
-                                Contributed to the research and development of the company's AI solutions and products.
-                            </p>
-                            <div class="timeline-tags">
-                                <span class="timeline-tag">Data Science</span>
-                                <span class="timeline-tag">Machine Learning</span>
-                                <span class="timeline-tag">AI Solutions</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content">
-                            <div class="timeline-date">September 2018 - Present</div>
-                            <h3 class="timeline-title">Teaching Assistant</h3>
-                            <h4 class="timeline-subtitle">Kinshasa University, DR Congo</h4>
-                            <p class="timeline-description">
-                                Assisting the Main Professor in teaching courses related to Machine Learning, Web development, and programming practice.
-                                Working in the computer laboratory to assist students with practical assignments.
-                            </p>
-                            <div class="timeline-tags">
-                                <span class="timeline-tag">Teaching</span>
-                                <span class="timeline-tag">Machine Learning</span>
-                                <span class="timeline-tag">Web Development</span>
-                                <span class="timeline-tag">Programming</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Publications Section -->
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content">
-                            <h3 class="timeline-title">Selected Publications</h3>
-                            <p class="timeline-description">
-                                1. "Efficient band reduction for hyperspectral imaging with dependency-based segmented principal component analysis" - International Journal of Remote Sensing, 2024<br>
-                                2. "Physics-Informed Antisymmetric Recurrent Neural Networks for Solving Nonlinear Partial Differential Equations" - ICONIP, 2024<br>
-                                3. "PINN with Antisymmetric RNN for Solving Nonlinear Partial Differential Equations" - International Conference on Scientific Computation and Machine Learning, 2024<br>
-                                4. "LSTM-based Forecasting using Policy Stringency and Time-varying parameters of the SIR model for COVID-19" - IEEE CSPA, 2023<br>
-                            </p>
-                            <div class="timeline-tags">
-                                <span class="timeline-tag">Physics-Informed Neural Networks</span>
-                                <span class="timeline-tag">Hyperspectral Imaging</span>
-                                <span class="timeline-tag">LSTM</span>
-                                <span class="timeline-tag">RNN</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Skills Section -->
-                    <div class="timeline-item">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content">
-                            <h3 class="timeline-title">Technical Skills</h3>
-                            <p class="timeline-description">
-                                • Python programming and Data Science libraries (Pandas, NumPy, PyTorch)<br>
-                                • Computer vision tools: OpenCV-python, YOLO models<br>
-                                • Deep learning architectures: CNNs, RNNs, LSTMs, Transformers<br>
-                                • Web development: Django Framework<br>
-                                • Databases: MySQL, PostgreSQL<br>
-                                • Version control: Git<br>
-                                • Languages: French, English, Spanish, Japanese (basic), Lingala, Kikongo
-                            </p>
-                            <div class="timeline-tags">
-                                <span class="timeline-tag">Python</span>
-                                <span class="timeline-tag">Deep Learning</span>
-                                <span class="timeline-tag">Computer Vision</span>
-                                <span class="timeline-tag">Django</span>
-                                <span class="timeline-tag">Languages</span>
-                            </div>
-                        </div>
-                    </div>
+                    <label for="cv-captcha-input">Type the characters shown</label>
+                    <input id="cv-captcha-input" name="captcha" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" required maxlength="8">
+                </fieldset>
+                <p class="privacy">Your details are emailed to me and used only to follow up on your request.</p>
+                <p class="form-error" id="cv-error" role="alert"></p>
+                <div class="dialog-actions">
+                    <button type="submit" class="btn btn-primary" id="cv-submit">Verify and generate CV</button>
+                    <button type="button" class="btn" data-cv-close>Cancel</button>
                 </div>
-                
-                <!-- PDF Embed Option -->
-                <div class="cv-pdf-container" id="pdf-view" style="display: none;">
-                    <iframe src="assets/RESUME - PAVODI MANIAMFU - 2024.pdf" width="100%" height="100%" frameborder="0"></iframe>
+            </form>
+            <div id="cv-success" hidden>
+                <h2>Thank you</h2>
+                <p>Your CV is ready.</p>
+                <div class="dialog-actions">
+                    <a class="btn btn-primary" id="cv-open" href="#" target="_blank" rel="noopener">Open CV</a>
+                    <a class="btn" id="cv-download" href="#" download="Pavodi_Maniamfu_CV.pdf">Download CV</a>
+                    <button type="button" class="btn" data-cv-close>Close</button>
                 </div>
             </div>
         </div>
-    </div>
-    
+    </dialog>
+
     <script src="scripts.js"></script>
 </body>
 </html>
