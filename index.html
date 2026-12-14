@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pavodi N. Maniamfu, Ph.D. | Machine Learning Researcher</title>
     <meta name="description" content="Research by Pavodi Maniamfu on physics-informed neural networks, few-shot CLIP adaptation and computer vision for robotic perception.">
+    <link rel="alternate" hreflang="en" href="https://pavodi-nm.github.io/">
+    <link rel="alternate" hreflang="fr" href="https://pavodi-nm.github.io/fr/">
+    <link rel="alternate" hreflang="x-default" href="https://pavodi-nm.github.io/">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
     <script>
@@ -53,6 +56,9 @@
                     <li><a href="#cv" data-cv-request>CV</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
+            </nav>
+            <nav class="lang-switch mono" aria-label="Language">
+                <span aria-current="page" lang="en">EN</span><span aria-hidden="true">|</span><a href="fr/" hreflang="fr" lang="fr">FR</a>
             </nav>
             <button type="button" class="theme-switch" id="theme-switch" aria-pressed="false" hidden>
                 <span class="theme-switch-label">Dark / Light</span>
@@ -104,6 +110,15 @@
                         <li><a class="btn" href="#le-gda"><svg class="icon" aria-hidden="true"><use href="#i-paper"/></svg>Read my WACV 2027 paper summary</a></li>
                         <li><a class="btn" href="#contact">Contact</a></li>
                     </ul>
+                    <!-- Optional command line (shown by scripts.js). Everything it does is also reachable with normal links. -->
+                    <div class="term" id="term" hidden>
+                        <p class="term-hint mono" id="term-hint">Prefer the keyboard? Type <kbd>help</kbd> to navigate with commands.</p>
+                        <div class="term-out mono" id="term-out" role="log" aria-live="polite" aria-label="Terminal output"></div>
+                        <form class="term-line mono" id="term-form" autocomplete="off">
+                            <label for="term-input" class="prompt-user" id="term-ps1">pavodi@tsukuba:~$</label>
+                            <input id="term-input" class="term-input" type="text" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go" aria-describedby="term-hint">
+                        </form>
+                    </div>
                 </div>
             </section>
 
